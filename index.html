@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt lại mật khẩu - Iris Sample</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .status {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .loading {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .instructions {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+        .instructions h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .instructions ol {
+            text-align: left;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: left;
+            font-size: 14px;
+            color: #856404;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Đặt lại mật khẩu</h1>
+        <div class="status" id="status">Đang chuyển hướng đến ứng dụng...</div>
+        <div class="loading" id="loading"></div>
+        
+        <a href="#" class="button" id="openButton" style="display: none;">Mở ứng dụng</a>
+        
+        <div class="instructions" id="instructions" style="display: none;">
+            <h2>Nếu ứng dụng không tự động mở</h2>
+            <ol>
+                <li>Đảm bảo bạn đã cài đặt ứng dụng Iris Sample</li>
+                <li>Nhấn vào nút "Mở ứng dụng" ở trên</li>
+                <li>Nếu vẫn không hoạt động, mở ứng dụng thủ công và yêu cầu link mới</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>Lưu ý:</strong> Link đặt lại mật khẩu chỉ có hiệu lực trong 2 phút kể từ khi bạn nhận email.
+        </div>
+    </div>
+
+    <script>
+        // Lấy email và token từ URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email');
+        const token = urlParams.get('token');
+
+        if (!email || !token) {
+            document.getElementById('status').textContent = 'Link không hợp lệ. Vui lòng yêu cầu link mới.';
+            document.getElementById('loading').style.display = 'none';
+        } else {
+            // Tạo deep link với email và token
+            const deepLink = 'irissample://reset-password?email=' + encodeURIComponent(email) + '&token=' + encodeURIComponent(token);
+            
+            // Cập nhật button với deep link
+            document.getElementById('openButton').href = deepLink;
+
+            // Tự động redirect sau 500ms
+            setTimeout(function() {
+                window.location.href = deepLink;
+            }, 500);
+
+            // Sau 3 giây, hiển thị button thủ công
+            setTimeout(function() {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('status').textContent = 'Không thể tự động mở ứng dụng?';
+                document.getElementById('openButton').style.display = 'inline-block';
+                document.getElementById('instructions').style.display = 'block';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
